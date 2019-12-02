@@ -12,7 +12,7 @@ For the source code in the No-OS repository, the following configuration should 
 
 To use it, copy the script above to a file named e.g. 'astyle_config'.
 Then, to apply the style to the source file example.cpp, call 'astyle' with the following command:
-astyle --options=astylerc example.cpp
+astyle --options=astyle_config example.cpp
 
 The file example.cpp will be rewritten to match the style rules.
 
