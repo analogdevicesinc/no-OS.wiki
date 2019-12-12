@@ -56,34 +56,17 @@ Copy the generated hardware files (hdf/sof & sopcinfo) in the project folder and
 sergiu@analog:~/no-OS/projects/adrv9009$ ls
 Makefile  profiles  src  src.mk  system_bd.sopcinfo  adrv9009_a10gx.sof	
 sergiu@analog:~/no-OS/projects/adrv9009$ make
-[11:39:43] Evaluating hardware : system_bd.sopcinfo
-[11:39:43] Platform : altera
-[11:39:49] [CC] headless.c 
-[11:34:52] [CC] ad9528.c 
-[11:34:52] [CC] no_os_hal.c 
 
 ...
 
-[11:39:53] [LD] ad9528.d ad9528.o altera_a10_atx_pll.d altera_a10_atx_pll.o altera_a10_cdr_pll.d altera_a10_cdr_pll.o altera_adxcvr.d altera_adxcvr.o axi_adc_core.d axi_adc_core.o axi_dac_core.d axi_dac_core.o axi_dmac.d axi_dmac.o axi_io.d axi_io.o axi_jesd204_rx.d axi_jesd204_rx.o axi_jesd204_tx.d axi_jesd204_tx.o clk_altera_a10_fpll.d clk_altera_a10_fpll.o delay.d delay.o gpio.d gpio.o headless.d headless.o no_os_hal.d no_os_hal.o spi.d spi.o talise_agc.d talise_agc.o talise_arm.d talise_arm.o talise_cals.d talise_cals.o talise_config.d talise_config.o talise.d talise_error.d talise_error.o talise_gpio.d talise_gpio.o talise_hal.d talise_hal.o talise_jesd204.d talise_jesd204.o talise.o talise_radioctrl.d talise_radioctrl.o talise_rx.d talise_rx.o talise_tx.d talise_tx.o talise_user.d talise_user.o util.d util.o 
-[11:39:49] Done 
 ```
 ***Xilinx***
 ```shell
 sergiu@analog:~/no-OS/projects/adrv9009$ ls
 Makefile  profiles  src  src.mk system_top.hdf
 sergiu@analog:~/no-OS/projects/adrv9009$ make
-[11:34:16] Evaluating hardware : system_top.hdf
-[11:34:16] Found platform : xilinx
-[11:34:24] Building hardware specification and bsp 
-[11:34:52] [CC] headless.c
-[11:34:52] [CC] ad9528.c 
-[11:34:52] [CC] no_os_hal.c 
 
 ...
-
-[11:34:59] [CC] delay.c 
-[11:34:59] [LD] ad9528.d ad9528.o axi_adc_core.d axi_adc_core.o axi_adxcvr.d axi_adxcvr.o axi_dac_core.d axi_dac_core.o axi_dmac.d axi_dmac.o axi_io.d axi_io.o axi_jesd204_rx.d axi_jesd204_rx.o axi_jesd204_tx.d axi_jesd204_tx.o clk_axi_clkgen.d clk_axi_clkgen.o delay.d delay.o gpio.d gpio.o headless.d headless.o no_os_hal.d no_os_hal.o spi.d spi.o talise_agc.d talise_agc.o talise_arm.d talise_arm.o talise_cals.d talise_cals.o talise_config.d talise_config.o talise.d talise_error.d talise_error.o talise_gpio.d talise_gpio.o talise_hal.d talise_hal.o talise_jesd204.d talise_jesd204.o talise.o talise_radioctrl.d talise_radioctrl.o talise_rx.d talise_rx.o talise_tx.d talise_tx.o talise_user.d talise_user.o util.d util.o xilinx_transceiver.d xilinx_transceiver.o 
-[11:34:52] Done 
 
 ```
 
@@ -103,39 +86,7 @@ Additionaly, after the .elf file has been generated, the software can be uploade
 
 ```
 sergiu@analog:~/no-OS/projects/adrv9009$ make run
-[11:56:39] Evaluating hardware : system_bd.sopcinfo
-Searching for SOF file:
-in .
-  adrv9009_a10gx.sof
 
-Info: *******************************************************************
-Info: Running Quartus Prime Programmer
-Info: Command: quartus_pgm --no_banner --mode=jtag -o p;./adrv9009_a10gx.sof
-Info (213045): Using programming cable "USB-BlasterII [3-1.7.3]"
-Info (213011): Using programming file ./adrv9009_a10gx.sof with checksum 0x312C6B7A for device 10AX115S2F45@1
-Info (209060): Started Programmer operation at Mon Nov 25 11:56:49 2019
-Info (209016): Configuring device index 1
-Info (209017): Device 1 contains JTAG ID code 0x02E060DD
-Info (209007): Configuration succeeded -- 1 device(s) configured
-Info (209011): Successfully performed operation(s)
-Info (209061): Ended Programmer operation at Mon Nov 25 11:57:04 2019
-Info: Quartus Prime Programmer was successful. 0 errors, 0 warnings
-    Info: Peak virtual memory: 1670 megabytes
-    Info: Processing ended: Mon Nov 25 11:57:04 2019
-    Info: Elapsed time: 00:00:25
-    Info: Total CPU time (on all processors): 00:00:11
-Using cable "USB-BlasterII [3-1.7.3]", device 1, instance 0x00
-Resetting and pausing target processor: OK
-Initializing CPU cache (if present)
-OK
-Downloaded 465KB in 0.6s (775.0KB/s)
-Verified OK                         
-Starting processor at address 0x00000244
-nios2-terminal: connected to hardware target using JTAG UART on cable
-nios2-terminal: "USB-BlasterII [3-1.7.3]", device 1, instance 0
-nios2-terminal: (Use the IDE stop button or Ctrl-C to terminate)
-
-Hello
-rx_device_clk_pll: FPLL PLL calibration OK (1200 us)
 ...
+
 ```
