@@ -1,3 +1,4 @@
+**NOTE:** This build guide is valid for the projects found in the `/projects` folder.
 
 ### Prerequisites
 
