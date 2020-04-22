@@ -1,4 +1,7 @@
+**NOTE:** This build guide is valid for the projects found in the `/projects` folder. 
 
+Please visit https://wiki.analog.com/resources/fpga/no-os_make/software_setup for building other projects from the no-OS repository.
+ 
 ### Prerequisites
 
 Before generating the binaries, it is required to define some paths that are mandatory when using the provided Makefile. Those paths give access to certain utilities and compilers that come with the carrier's SDK and are used in the building process.
