@@ -58,15 +58,15 @@ or
 * Uploads the _project_name_.hex file to the board
 
 ## Other Makefile rules:
-* `make clean` : Removes _project_name.hex_ and _aducm_build_ directory
-* `make re` : make clean then make
-* `make clean_all` : make clean and remove CCES project (needs to be removed from workspace manually too)
-* `make ra` : make clean_all then make
-* `make libs` : Build libraries selected in src.mk 
-* `make clean_libs` : Call clean rule for used libraries
-* `make project_run` : Same as run but using the binary form the CCES project folder.
-* `make build_project` : Same as pressing the build button inCCES.
-* `make update_project` : If updates happens in _srk.mk_, this rule needs to be used to update projects dependencies accordingly.
+* `clean` : Removes _project_name.hex_ and _aducm_build_ directory
+* `re` : make clean then make
+* `clean_all` : make clean and remove CCES project (needs to be removed from workspace manually too)
+* `ra` : make clean_all then make
+* `libs` : Build libraries selected in src.mk 
+* `clean_libs` : Call clean rule for used libraries
+* `project_run` : Same as run but using the binary form the CCES project folder.
+* `build_project` : Same as pressing the build button inCCES.
+* `update_project` : If updates happens in _srk.mk_, this rule needs to be used to update projects dependencies accordingly.
 
 ## Common issues
 * Makefiles searches for the CCES_HOME in its default installation directory. It may happen that multiple version are installed and may not work. To select a CCES_HOME run the following command:
