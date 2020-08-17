@@ -37,11 +37,11 @@ PS C:\no-OS\tools\scripts\platform\altera> .\environment.bat C:\intelFpga 18.1
 ***Xilinx***
 ```shell
 PS C:\> cd .\no-OS\tools\scripts\platform\xilinx\
-PS C:\no-OS\tools\scripts\platform\xilinx> .\environment.bat  C:\Xilinx 2017.4
+PS C:\no-OS\tools\scripts\platform\xilinx> .\environment.ps1  C:\Xilinx 2017.4
 ```
 or
 ```shell
-PS C:\no-OS\tools\scripts\platform\xilinx> .\environment.bat  C:\Xilinx 2018.3
+PS C:\no-OS\tools\scripts\platform\xilinx> .\environment.ps1  C:\Xilinx 2018.3
 ```
 
 ![#f03c15](https://placehold.it/15/f03c15/000000?text=+) `After setting the environment variables, open another shell instance`
