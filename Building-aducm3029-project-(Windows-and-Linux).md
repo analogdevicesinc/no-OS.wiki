@@ -72,3 +72,8 @@ or
 * Makefiles searches for the CCES_HOME in its default installation directory. It may happen that multiple version are installed and may not work. To select a CCES_HOME run the following command:
   * `set CCES_HOME=c:\Analog Devices\CrossCore Embedded Studio 2.8.0` (Windows)
   * `export CCES_HOME=/opt/analog/cces/2.9.2` (Linux)
+* Adding libraries from command line to CCES project is not working properly. In order to overcome that:
+  * Right click on project -> properties -> C/C++ Build -> Settings -> Tool Settings -> CrossCore GCC ARM Embedded C Linker
+  * Move the text from "Additional Options" (for example: -lmqtt -L"path_to_mqqt_lib") to their corresponding fields in Libraries:
+    * Add _path_to_mqtt_lib_ to _Library search directories(-L)_
+    * Add _mqtt_ to to _Additional libraries(-l)_
