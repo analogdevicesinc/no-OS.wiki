@@ -1,4 +1,4 @@
-# Contents
+### Contents
 1. Building projects for xilinx and altera platforms:
    - In windows: https://github.com/analogdevicesinc/no-OS/wiki/Building-no-OS-on-Windows
    - In linux: https://github.com/analogdevicesinc/no-OS/wiki/Building-no-OS-on-Linux
