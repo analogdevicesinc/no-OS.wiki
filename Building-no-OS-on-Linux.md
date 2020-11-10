@@ -30,53 +30,53 @@ When adding the SDK's utilities path to the _PATH_ envvar, the following scripts
 
 ***Intel***
 ```shell
-sergiu@analog:~$ cd no-OS/tools/scripts/platform/intel/
-sergiu@analog:~/no-OS/tools/scripts/platform/intel$ source environment.sh /tools/intelFPGA/ 18.1
+user@host:~$ cd no-OS/tools/scripts/platform/intel/
+user@host:~/no-OS/tools/scripts/platform/intel$ source environment.sh /tools/intelFPGA/ 18.1
 ```
 
 ***Xilinx***
 ```shell
-sergiu@analog:~$ cd no-OS/tools/scripts/platform/xilinx/
-sergiu@analog:~/no-OS/tools/scripts/platform/xilinx$ source environment.sh /tools/Xilinx/ 2017.4
+user@host:~$ cd no-OS/tools/scripts/platform/xilinx/
+user@host:~/no-OS/tools/scripts/platform/xilinx$ source environment.sh /tools/Xilinx/ 2017.4
 ```
 or
 ```shell
-sergiu@analog:~/no-OS/tools/scripts/platform/xilinx$ source environment.sh /tools/Xilinx/ 2018.3
+user@host:~/no-OS/tools/scripts/platform/xilinx$ source environment.sh /tools/Xilinx/ 2018.3
 ```
 
 ### Compiling the sources
 
 Go in the project directory that should be built.
 ```shell
-sergiu@analog:~$ cd no-OS/projects/adrv9009/
-sergiu@analog:~/no-OS/projects/adrv9009$ ls
+user@host:~$ cd no-OS/projects/adrv9009/
+user@host:~/no-OS/projects/adrv9009$ ls
 Makefile  profiles  src  src.mk
 ```
 Copy the generated hardware files (hdf/sof & sopcinfo) in the project folder and run make.
 
 ***Intel***
 ```shell
-sergiu@analog:~/no-OS/projects/adrv9009$ ls
+user@host:~/no-OS/projects/adrv9009$ ls
 Makefile  profiles  src  src.mk  system_bd.sopcinfo  adrv9009_a10gx.sof	
-sergiu@analog:~/no-OS/projects/adrv9009$ make
+user@host:~/no-OS/projects/adrv9009$ make
 
 ...
 
 ```
 ***Xilinx***
 ```shell
-sergiu@analog:~/no-OS/projects/adrv9009$ ls
+user@host:~/no-OS/projects/adrv9009$ ls
 Makefile  profiles  src  src.mk system_top.hdf
-sergiu@analog:~/no-OS/projects/adrv9009$ make
+user@host:~/no-OS/projects/adrv9009$ make
 
-...
-
+# Alternatively you may select an .hdf file explicitly by:
+user@host:~/no-OS/projects/adrv9009$ make HARDWARE=path/to/file.hdf
 ```
 
 Now, after the project has been succesfully compiled, the output folder will look like the following:
 
 ```shell
-sergiu@analog:~/no-OS/projects/adrv9009$ tree build -L 1
+user@host:~/no-OS/projects/adrv9009$ tree build -L 1
 build
 ├── app
 ├── bsp
@@ -85,11 +85,13 @@ build
 └── tmp
 ```
 
-Additionaly, after the .elf file has been generated, the software can be uploaded to the board:
-
+Additionaly, after the .elf file has been generated, the software can be uploaded to the board via command line:
 ```
-sergiu@analog:~/no-OS/projects/adrv9009$ make run
+user@host:~/no-OS/projects/adrv9009$ make run
+```
 
-...
-
+If you choose to work with the IDE, you may open the project with the SDK:
+```
+# Xilinx:
+user@host:~/no-OS/projects/adrv9009$ xsdk -workspace=build
 ```
