@@ -6,8 +6,6 @@ Please visit https://wiki.analog.com/resources/fpga/no-os_make/software_setup fo
 
 Before generating the binaries, it is required to define some paths that are mandatory when using the provided Makefile. Those paths give access to certain utilities and compilers that come with the carrier's SDK and are used in the building process.
 
-The following example presents the usage of the environment scripts.
-
 Supposing the SDK is installed in /tools directory, the folders would be organized in a similar structure:
 
 ```
@@ -26,57 +24,50 @@ tools
     └── xic
 
 ```
-When adding the SDK's utilities path to the _PATH_ envvar, the following scripts come in handy:
+Use the following commands to prepare your shell _PATH_ for building no-OS projects:
 
 ***Intel***
 ```shell
-user@host:~$ cd no-OS/tools/scripts/platform/intel/
-user@host:~/no-OS/tools/scripts/platform/intel$ source environment.sh /tools/intelFPGA/ 18.1
+$ source no-OS/tools/scripts/platform/intel/environment.sh /tools/intelFPGA 18.1
 ```
 
 ***Xilinx***
+
 ```shell
-user@host:~$ cd no-OS/tools/scripts/platform/xilinx/
-user@host:~/no-OS/tools/scripts/platform/xilinx$ source environment.sh /tools/Xilinx/ 2017.4
-```
-or
-```shell
-user@host:~/no-OS/tools/scripts/platform/xilinx$ source environment.sh /tools/Xilinx/ 2018.3
+$ source /tools/Xilinx/SDK/2018.3/settings64.sh
 ```
 
 ### Compiling the sources
 
 Go in the project directory that should be built.
 ```shell
-user@host:~$ cd no-OS/projects/adrv9009/
-user@host:~/no-OS/projects/adrv9009$ ls
+$ cd no-OS/projects/adrv9009/
+$ ls
 Makefile  profiles  src  src.mk
 ```
-Copy the generated hardware files (hdf/sof & sopcinfo) in the project folder and run make.
+Copy the generated hardware files (`.hdf` for Xilinx, `.sof` and '.sopcinfo` for Altera) in the project folder and build the project.
 
 ***Intel***
 ```shell
-user@host:~/no-OS/projects/adrv9009$ ls
+$ ls
 Makefile  profiles  src  src.mk  system_bd.sopcinfo  adrv9009_a10gx.sof	
-user@host:~/no-OS/projects/adrv9009$ make
-
-...
+$ make
 
 ```
 ***Xilinx***
 ```shell
-user@host:~/no-OS/projects/adrv9009$ ls
+$ ls
 Makefile  profiles  src  src.mk system_top.hdf
-user@host:~/no-OS/projects/adrv9009$ make
+$ make
 
 # Alternatively you may select an .hdf file explicitly by:
-user@host:~/no-OS/projects/adrv9009$ make HARDWARE=path/to/file.hdf
+$ make HARDWARE=path/to/file.hdf
 ```
 
-Now, after the project has been succesfully compiled, the output folder will look like the following:
+The build process creates a `build/` directory in the project folder:
 
 ```shell
-user@host:~/no-OS/projects/adrv9009$ tree build -L 1
+$ tree build -L 1
 build
 ├── app
 ├── bsp
@@ -85,13 +76,13 @@ build
 └── tmp
 ```
 
-Additionaly, after the .elf file has been generated, the software can be uploaded to the board via command line:
+Once the .elf file has been generated, make sure the board is powered on, JTAG cable connected and use the following command to upload the program to the board:
 ```
-user@host:~/no-OS/projects/adrv9009$ make run
+$ make run
 ```
 
-If you choose to work with the IDE, you may open the project with the SDK:
+If you choose to work with the IDE, you may open the generated SDK project with the XSDK:
 ```
 # Xilinx:
-user@host:~/no-OS/projects/adrv9009$ xsdk -workspace=build
+$ xsdk -workspace=build
 ```
