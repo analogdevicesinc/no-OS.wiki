@@ -45,7 +45,7 @@ $ cd no-OS/projects/adrv9009/
 $ ls
 Makefile  profiles  src  src.mk
 ```
-Copy the generated hardware files (`.hdf` for Xilinx, `.sof` and '.sopcinfo` for Altera) in the project folder and build the project.
+Copy the generated hardware files (`.hdf` for Xilinx, `.sof` and '.sopcinfo` for Intel) in the project folder and build the project.
 
 ***Intel***
 ```shell
@@ -53,6 +53,8 @@ $ ls
 Makefile  profiles  src  src.mk  system_bd.sopcinfo  adrv9009_a10gx.sof	
 $ make
 
+# Alternatively you may select a .sopcinfo file explicitly by:
+$ make HARDWARE=path/to/system_bd.sopcinfo
 ```
 ***Xilinx***
 ```shell
