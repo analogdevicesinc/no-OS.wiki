@@ -4,9 +4,7 @@
 
 Before generating the binaries, it is required to define some paths that are mandatory when using the provided Makefile. Those paths give access to certain utilities and compilers that come with the carrier's SDK and are used in the building process.
 
-The following example displays the usage of the environment scripts.
-
-Supposing the SDK is installed on C:\ drive, the folders would be organized in a similar structure:
+Supposing the SDK is installed on `C:` drive, the folders would be organized in a similar structure:
 
 ```
 C:\
@@ -24,86 +22,85 @@ C:\
     └── xic
 
 ```
-When adding the SDK's utilities path to the _PATH_ envvar, the following scripts come in handy:
-
-![#f03c15](https://placehold.it/15/f03c15/000000?text=+) `Run powershell as administrator`
+Use the following commands in a regular `cmd` shell to prepare your shell PATH for building no-OS projects:
 
 ***Intel***
 ```shell
-PS C:\> cd .\no-OS\tools\scripts\platform\intel\
-PS C:\no-OS\tools\scripts\platform\altera> .\environment.bat C:\intelFpga 18.1
+> .\no-OS\tools\scripts\platform\intel\environment.bat C:\intelFpga 18.1
 ```
 
 ***Xilinx***
 ```shell
-PS C:\> cd .\no-OS\tools\scripts\platform\xilinx\
-PS C:\no-OS\tools\scripts\platform\xilinx> .\environment.ps1  C:\Xilinx 2017.4
+> C:\Xilinx\SDK\2018.3\settings64.bat
 ```
-or
-```shell
-PS C:\no-OS\tools\scripts\platform\xilinx> .\environment.ps1  C:\Xilinx 2018.3
+For more information, consult [the Xilinx documentation](https://www.xilinx.com/support/answers/47821.html).
+Note that Xilinx SDK versions 2018.3 or earlier don't properly set up the PATH so that you may use `make` command provided with the SDK. If this is the case, please manually add the following to your Windows PATH or install `make` for Windows of your choice:
+```
+C:\Xilinx\SDK\2018.3\gnuwin\bin
 ```
 
-![#f03c15](https://placehold.it/15/f03c15/000000?text=+) `After setting the environment variables, open another shell instance`
+![#f03c15](https://placehold.it/15/f03c15/000000?text=+) `If using PowerShell instead of cmd, open another shell instance after running the above scripts`
 
 ### Compiling the sources
 
 Go in the project directory that should be built.
 ```shell
-PS C:\> cd .\no-OS\projects\adrv9009\
-PS C:\no-OS\projects\adrv9009> Get-ChildItem -name
-Makefile
-profiles
-src
-src.mk
+> cd .\no-OS\projects\adrv9009\
+```
+
+It should contain make-related files and source files:
+```shell
+.\no-OS\projects\adrv9009\
+├── Makefile
+├── profiles
+├── src
+└── src.mk
 ```
 Copy the generated hardware files (hdf/sof & sopcinfo) in the project folder and run make.
 
 ***Intel***
 ```shell
-PS C:\no-OS\projects\adrv9009> Get-ChildItem -name
-profiles
-src
-adrv9009_a10gx.sof
-Makefile
-settings
-src.mk
-system_bd.sopcinfo
-PS C:\no-OS\projects\adrv9009> make
+.\no-OS\projects\adrv9009\
+├── Makefile
+├── profiles
+├── src
+├── src.mk
+├── system_bd.sopcinfo
+└── adrv9009_a10gx.sof
 
-...
-
+> make
 ```
+
 ***Xilinx***
 ```shell
-PS C:\no-OS\projects\adrv9009> Get-ChildItem -name
-Makefile
-profiles
-src
-src.mk
-system_top.hdf
-PS C:\no-OS\projects\adrv9009> make
+.\no-OS\projects\adrv9009\
+├── Makefile
+├── profiles
+├── src
+├── src.mk
+└── system_top.hdf
 
-...
-
+> make
 ```
 
-Now, after the project has been succesfully compiled, the output folder will look like the following:
+The build process creates a `build\` directory in the project folder which contains the generated SDK project. You may copy this whole directory elsewhere and use it as the starting point for your own custom project.
+```shell
+build
+├── app
+├── bsp
+├── obj
+├── release.elf
+└── tmp
+```
+
+Once the `.elf` file has been generated under `build\`, make sure the board is powered on, JTAG cable connected and use the following command to upload the program to the board:
 
 ```shell
-PS C:\no-OS\projects\adrv9009> Get-ChildItem .\build\ -name
-app
-bsp
-obj
-tmp
-release.elf
+> make run
 ```
 
-Additionaly, after the .elf file has been generated, the software can be uploaded to the board:
-
+If you choose to work with the IDE, you may open the generated SDK project with the XSDK:
 ```
-PS C:\no-OS\projects\adrv9009> make run
-
-...
-
+# Xilinx:
+> xsdk -workspace=build
 ```
