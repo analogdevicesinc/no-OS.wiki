@@ -24,7 +24,7 @@ tools
     └── xic
 
 ```
-According to [Xilinx official documentation](https://www.xilinx.com/support/answers/47821.html), use the following commands to prepare your shell _PATH_ for building no-OS projects:
+Use the following commands to prepare your shell _PATH_ for building no-OS projects:
 
 ***Intel***
 ```shell
@@ -36,6 +36,8 @@ $ source no-OS/tools/scripts/platform/intel/environment.sh /tools/intelFPGA 18.1
 ```shell
 $ source /tools/Xilinx/SDK/2018.3/settings64.sh
 ```
+
+For more information, consult the [Xilinx documentation](https://www.xilinx.com/support/answers/47821.html).
 
 ### Compiling the sources
 
