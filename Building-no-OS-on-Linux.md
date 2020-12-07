@@ -24,7 +24,7 @@ tools
     └── xic
 
 ```
-Use the following commands to prepare your shell _PATH_ for building no-OS projects:
+According to [Xilinx official documentation](https://www.xilinx.com/support/answers/47821.html), use the following commands to prepare your shell _PATH_ for building no-OS projects:
 
 ***Intel***
 ```shell
