@@ -56,7 +56,7 @@ It should contain make-related files and source files:
 ├── src
 └── src.mk
 ```
-Copy the generated hardware files (hdf/sof & sopcinfo) in the project folder and run make.
+Copy the generated hardware files (`.hdf` for Xilinx, `.sof` and `.sopcinfo` for Intel) in the project folder and build the project.
 
 ***Intel***
 ```shell
