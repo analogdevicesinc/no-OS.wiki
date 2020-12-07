@@ -68,7 +68,7 @@ Copy the generated hardware files (hdf/sof & sopcinfo) in the project folder and
 ├── system_bd.sopcinfo
 └── adrv9009_a10gx.sof
 
-> make
+> make LEGACY_BUILD=y
 ```
 
 ***Xilinx***
