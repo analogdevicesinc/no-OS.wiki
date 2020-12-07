@@ -47,7 +47,7 @@ $ cd no-OS/projects/adrv9009/
 $ ls
 Makefile  profiles  src  src.mk
 ```
-Copy the generated hardware files (`.hdf` for Xilinx, `.sof` and '.sopcinfo` for Intel) in the project folder and build the project.
+Copy the generated hardware files (`.hdf` for Xilinx, `.sof` and `.sopcinfo` for Intel) in the project folder and build the project.
 
 ***Intel***
 ```shell
