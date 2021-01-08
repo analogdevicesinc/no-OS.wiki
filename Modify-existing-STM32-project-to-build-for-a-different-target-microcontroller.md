@@ -56,5 +56,7 @@ CHIPNAME = STM32F446RETx
 endif
 ```
 
+5. The code generation using STM32CubeIDE creates a new `SystemClock_Config()` function in main.c. Replace the no-OS project `SystemClock_Config()` implementation with the generated one. This function is called at the initialization phase of `main()` and is vital for proper system clocks configuration.
+
 At this point you should be able to `make PLATFORM=stm32` and build for your new target.
 
