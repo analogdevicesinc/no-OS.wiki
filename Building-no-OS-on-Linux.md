@@ -47,8 +47,11 @@ $ source /path/to/xilinx/Xilinx/SDK/2018.3/settings64.sh
 For more information, consult the [Xilinx documentation](https://www.xilinx.com/support/answers/47821.html).
 
 #### STM32
-Assuming your STM32Cube package for your particular target microcontroller is installed at this path:
-```shell   
+Download your relevant STM32Cube package by cloning from STMicroelectronics github repo:
+```shell
+$ cd /path/to/stm32cube
+$ git clone https://github.com/STMicroelectronics/STM32CubeF4.git
+$ tree .
 /path/to/stm32cube
 ├── STM32CubeF0
 ├── STM32CubeF4
