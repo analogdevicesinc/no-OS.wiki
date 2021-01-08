@@ -1,32 +1,20 @@
-### Before building:
+### Cloning no-OS
 
-Clone this repository:
+Always use the `--recursive` flag to clone and initialize no-OS submodules too.
 ```
-git clone https://github.com/analogdevicesinc/no-OS
-```
-This repo is using different submodules, so depending of your needs you should initialize some of them:
-
-- **Tinyiiod**: To use projects which support iio
-```
-  git submodule update --init libraries/stm32/STM32CubeF4
-```
-- **Mqtt client**: To use projects that are using the mqtt client to connect to an mqtt borker
-```
-  git submodule update --init libraries/mqtt/paho.mqtt.embedded-c
-```
-- **MbedTLS**: To use the network layer with TLS integrated
-```
-  git submodule update --init libraries/mbedtls
+git clone --recursive https://github.com/analogdevicesinc/no-OS
 ```
 
-### Contents
-1. Building projects for xilinx and altera platforms:
-   - In windows: https://github.com/analogdevicesinc/no-OS/wiki/Building-no-OS-on-Windows
-   - In linux: https://github.com/analogdevicesinc/no-OS/wiki/Building-no-OS-on-Linux
-2. Building projects for aducm3029:
-   - https://github.com/analogdevicesinc/no-OS/wiki/Building-aducm3029-project-(Windows-and-Linux)
-3. Post build steps for ZCU102
-   - https://github.com/analogdevicesinc/no-OS/wiki/Post-build-steps
-4. Coding style guidelines for no-os development:
-   - https://github.com/analogdevicesinc/no-OS/wiki/Code-Style-guidelines
+### Useful links
+- Buid guides based on host operating system:
+   - [Windows](https://github.com/analogdevicesinc/no-OS/wiki/Building-no-OS-on-Windows)
+   - [Linux](https://github.com/analogdevicesinc/no-OS/wiki/Building-no-OS-on-Linux)
+- Build guides based on target:
+   - [ADUCM3029](https://github.com/analogdevicesinc/no-OS/wiki/Building-aducm3029-project-(Windows-and-Linux))
+- Post build steps
+   - [Xilinx](https://github.com/analogdevicesinc/no-OS/wiki/Post-build-steps)
+- STM32 related:
+   - [Migrate STM32 project to different target](https://github.com/analogdevicesinc/no-OS/wiki/Modify-existing-STM32-project-to-build-for-a-different-target-microcontroller)
+- no-OS contributions:
+   - [Coding style guidelines for no-os development](https://github.com/analogdevicesinc/no-OS/wiki/Code-Style-guidelines)
  
