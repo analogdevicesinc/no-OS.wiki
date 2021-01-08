@@ -56,7 +56,7 @@ Assuming your STM32Cube package for your particular target microcontroller is in
 └── STM32CubeL1
 ```
 ```shell
-export STM32CUBE=/path/to/stm32cube
+$ export STM32CUBE=/path/to/stm32cube
 ```
 
 ### Building a project
