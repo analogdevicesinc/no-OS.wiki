@@ -2,16 +2,32 @@
 
 Please visit https://wiki.analog.com/resources/fpga/no-os_make/software_setup for building other projects from the no-OS repository.
  
-### Prerequisites
+### Build Prerequisites
 
-Before generating the binaries, it is required to define some paths that are mandatory when using the provided Makefile. Those paths give access to certain utilities and compilers that come with the carrier's SDK and are used in the building process.
+Prior to building a no-OS project, it is required to set up some environment variables so that the build process may find the necessary tools (compiler, linker, SDK etc.).
 
-Supposing the SDK is installed in /tools directory, the folders would be organized in a similar structure:
+Use the following commands to prepare your environment for building no-OS projects:
 
+#### Intel
+
+Assuming the SDK is installed at this path:
+
+```shell
+/path/to/intel
+└── intelFPGA
+    └── 18.1
 ```
-tools
-├── intelFPGA
-│   └── 18.1
+
+```shell
+$ source no-OS/tools/scripts/platform/intel/environment.sh /path/to/intel/intelFPGA 18.1
+```
+
+#### Xilinx
+
+Assuming the SDK is installed at this path:
+
+```shell
+/path/to/xilinx
 └── Xilinx
     ├── DocNav
     ├── Downloads
@@ -22,34 +38,41 @@ tools
     │   ├── 2017.4
     │   └── 2018.3
     └── xic
-
-```
-Use the following commands to prepare your shell _PATH_ for building no-OS projects:
-
-***Intel***
-```shell
-$ source no-OS/tools/scripts/platform/intel/environment.sh /tools/intelFPGA 18.1
 ```
 
-***Xilinx***
-
 ```shell
-$ source /tools/Xilinx/SDK/2018.3/settings64.sh
+$ source /path/to/xilinx/Xilinx/SDK/2018.3/settings64.sh
 ```
 
 For more information, consult the [Xilinx documentation](https://www.xilinx.com/support/answers/47821.html).
 
-### Compiling the sources
+#### STM32
+
+```shell
+Assuming your STM32Cube package for your particular target microcontroller is installed at this path:
+    
+/path/to/stm32cube
+├── STM32CubeF0
+├── STM32CubeF4
+├── STM32CubeL0
+└── STM32CubeL1
+```
+```shell
+export STM32CUBE=/path/to/stm32cube
+```
+
+### Building a project
 
 Go in the project directory that should be built.
+
 ```shell
 $ cd no-OS/projects/adrv9009/
 $ ls
 Makefile  profiles  src  src.mk
 ```
-Copy the generated hardware files (`.hdf` for Xilinx, `.sof` and `.sopcinfo` for Intel) in the project folder and build the project.
+#### Intel
+Copy the `.sof` and `.sopcinfo` in the project folder.
 
-***Intel***
 ```shell
 $ ls
 Makefile  profiles  src  src.mk  system_bd.sopcinfo  adrv9009_a10gx.sof	
@@ -58,7 +81,11 @@ $ make
 # Alternatively you may select a .sopcinfo file explicitly by:
 $ make HARDWARE=path/to/system_bd.sopcinfo
 ```
-***Xilinx***
+
+#### Xilinx
+
+Copy the `.hdf` in the project folder.
+
 ```shell
 $ ls
 Makefile  profiles  src  src.mk system_top.hdf
@@ -66,6 +93,11 @@ $ make
 
 # Alternatively you may select an .hdf file explicitly by:
 $ make HARDWARE=path/to/file.hdf
+```
+
+#### STM32
+```shell
+$ make PLATFORM=stm32
 ```
 
 The build process creates a `build/` directory in the project folder:
@@ -80,13 +112,39 @@ build
 └── tmp
 ```
 
-Once the .elf file has been generated, make sure the board is powered on, JTAG cable connected and use the following command to upload the program to the board:
-```
+### Debugging/Running
+
+Once the .elf file has been generated, make sure the board is powered on, JTAG cable connected and use the following commands to upload the program to the board or debug:
+
+#### Intel
+
+Upload binary to target:
+```shell
 $ make run
 ```
 
-If you choose to work with the IDE, you may open the generated SDK project with the XSDK:
+#### Xilinx
+Upload binary to target:
+```shell
+$ make run
 ```
-# Xilinx:
+
+Launch XSDK to be able to debug graphically:
+```shell
 $ xsdk -workspace=build
+```
+
+#### STM32
+In order to run/debug on STM32 from command line, the makefile targets make use of the STM32CubeIDE modified version of `openocd` and a stock `arm-none-eabi-gdb`. Make sure you have them installed.
+
+Assuming you've installed the STM32CubeIDE to `/opt/stm32cubeide` directory, use (and possibly adapt) the following commands:
+```shell
+$ export OPENOCD_BIN=/opt/stm32cubeide/plugins/com.st.stm32cube.ide.mcu.externaltools.openocd.linux64_1.5.0.202011040924/tools/bin
+$ export OPENOCD_SCRIPTS=/opt/stm32cubeide/plugins/com.st.stm32cube.ide.mcu.debug.openocd_1.5.0.202011091203/resources/openocd/st_scripts
+```
+
+Now you may run/debug with:
+```shell
+$ make PLATFORM=stm32 run
+$ make PLATFORM=stm32 debug
 ```
