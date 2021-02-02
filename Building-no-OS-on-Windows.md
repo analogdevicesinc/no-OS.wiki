@@ -26,7 +26,7 @@ Use the following commands in a regular `cmd` shell to prepare your shell PATH f
 
 ***Intel***
 ```shell
-> .\no-OS\tools\scripts\platform\intel\environment.bat C:\intelFpga 18.1
+> .\no-OS\tools\scripts\platform\altera\environment.bat C:\intelFpga 18.1
 ```
 
 ***Xilinx***
