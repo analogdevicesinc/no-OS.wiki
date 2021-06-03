@@ -12,7 +12,7 @@ make clean
 make
 
 # download and apply the patch script
-wget https://github.com/analogdevicesinc/wiki-scripts/blob/master/no-OS/zynqmp_ddr_patch.sh
+wget https://raw.githubusercontent.com/analogdevicesinc/wiki-scripts/master/no-OS/zynqmp_ddr_patch.sh
 chmod +x zynqmp_ddr_patch.sh
 ./zynqmp_ddr_patch.sh build/hw/psu_init.tcl
 
