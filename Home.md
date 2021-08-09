@@ -6,7 +6,7 @@ git clone --recursive https://github.com/analogdevicesinc/no-OS
 ```
 
 ### Useful links
-- Buid guide:
+- Build guide:
    - [NO-OS Build Guide](https://wiki.analog.com/resources/no-os/build)
 - Post build steps
    - [Xilinx](https://github.com/analogdevicesinc/no-OS/wiki/Post-build-steps)
